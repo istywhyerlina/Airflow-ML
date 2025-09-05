@@ -5208,7 +5208,7 @@ COPY public.collection (id, name, description, archived, location, personal_owne
 1	Trash	\N	f	/	\N	trash	\N	\N	trashtrashtrashtrasht	2025-02-13 09:30:13.007367+00	trash	f	\N	\N
 2	Examples	Some examples to get started with	f	/	\N	examples	\N	\N	HyB3nRtqb7pBPhFG26evI	2025-02-13 09:30:20.502121+00	\N	t	\N	\N
 3	E-commerce	Questions and metrics used for the parent dashboard	t	/2/	\N	e_commerce	\N	\N	54O0IbgCzm290Nnxf1wRH	2025-02-13 09:30:20.502121+00	\N	f	1e52f2e4-1304-4e09-9e0e-1dce5ea843af	t
-4	Ihda  Rosy's Personal Collection	\N	f	/	1	ihda__rosy_s_personal_collection	\N	\N	a-Oq7aYPTHaiwmVBp5Ixs	2025-02-13 09:32:19.532622+00	\N	f	\N	\N
+4	Isty's Personal Collection	\N	f	/	1	isty_s_personal_collection	\N	\N	a-Oq7aYPTHaiwmVBp5Ixs	2025-02-13 09:32:19.532622+00	\N	f	\N	\N
 \.
 
 
@@ -5252,7 +5252,7 @@ COPY public.core_session (id, user_id, created_at, anti_csrf_token) FROM stdin;
 
 COPY public.core_user (id, email, first_name, last_name, password, password_salt, date_joined, last_login, is_superuser, is_active, reset_token, reset_triggered, is_qbnewb, login_attributes, updated_at, sso_source, locale, is_datasetnewb, settings, type, entity_id, deactivated_at) FROM stdin;
 13371338	internal@metabase.com	Metabase	Internal	$2a$10$NBcRxA.TDpjdJoBvn9guh.hAgVr9uCfhWe2KUJMcTc07mXvVE4.DO	4d6356b9-72ab-4414-ab11-309e7359218e	2025-02-13 09:30:12.375601+00	\N	f	f	\N	\N	t	\N	\N	\N	\N	t	\N	internal	\N	\N
-1	admin@example.com	Ihda 	Rosy	$2a$10$2MqV2P0C7Kj1Sv5PX1HLje9t0s4I7rX3jel/sMYYz0KKZ4ZcifuMu	b19187b6-c409-463b-a089-7f389ca83b5d	2025-02-13 09:31:28.07934+00	2025-02-17 06:50:05.635773+00	t	t	\N	\N	t	\N	2025-02-17 06:50:05.635773+00	\N	\N	t	{"last-acknowledged-version":"v0.53.2"}	personal	tXu0Ah6ZqL48eAe0rX3fy	\N
+1	admin@example.com	Isty 	Wahyu	$2a$10$2MqV2P0C7Kj1Sv5PX1HLje9t0s4I7rX3jel/sMYYz0KKZ4ZcifuMu	b19187b6-c409-463b-a089-7f389ca83b5d	2025-02-13 09:31:28.07934+00	2025-02-17 06:50:05.635773+00	t	t	\N	\N	t	\N	2025-02-17 06:50:05.635773+00	\N	\N	t	{"last-acknowledged-version":"v0.53.2"}	personal	tXu0Ah6ZqL48eAe0rX3fy	\N
 \.
 
 

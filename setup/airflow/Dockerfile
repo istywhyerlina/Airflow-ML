@@ -5,7 +5,7 @@ COPY ./variables_and_connections /init/variables_and_connections
 RUN pip install --no-cache-dir -r /requirements.txt
 
 # install cosmos module
-RUN pip install 'astronomer-cosmos[dbt.all]'
+RUN pip install 'astronomer-cosmos[dbt.postgres]'
 
 # prepare dbt virtual environment
 COPY dbt-requirements.txt ./
