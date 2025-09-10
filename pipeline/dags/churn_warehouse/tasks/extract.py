@@ -32,7 +32,7 @@ class Extract:
             data_date = (pd.to_datetime(execution_date) - timedelta(days=1)).strftime("%Y-%m-%d")
             
             # Connect to PostgreSQL database
-            pg_hook = PostgresHook(postgres_conn_id='pacbikes-db')
+            pg_hook = PostgresHook(postgres_conn_id='churn-db')
             connection = pg_hook.get_conn()
             cursor = connection.cursor()
 
@@ -40,9 +40,9 @@ class Extract:
             extract_query = f"SELECT * FROM {schema}.{table_name}"
             if incremental:
                 extract_query += f" WHERE modifieddate::DATE = '{data_date}'::DATE;"
-                object_name = f"pacbikes-db/{schema}/{table_name}/{data_date}.csv"
+                object_name = f"churn-db/{schema}/{table_name}/{data_date}.csv"
             else:
-                object_name = f"pacbikes-db/{schema}/{table_name}/full_data.csv"
+                object_name = f"churn-db/{schema}/{table_name}/full_data.csv"
                 
             # Execute the query and fetch results
             cursor.execute(extract_query)
@@ -71,7 +71,7 @@ class Extract:
                 # Push DataFrame to S3
                 S3.push(
                     aws_conn_id='s3-conn',
-                    bucket_name='pacbikes',
+                    bucket_name='churn',
                     key=object_name,
                     string_data=df.to_csv(index=False)
                 )
@@ -97,7 +97,7 @@ class Extract:
         # Push DataFrame to S3
         S3.push(
             aws_conn_id='s3-conn',
-            bucket_name='pacbikes',
-            key='pacbikes-api/data.csv',
+            bucket_name='churn',
+            key='churn-api/data.csv',
             string_data=df.to_csv(index=False)
         )

@@ -1,0 +1,3 @@
+Model,Accuracy,Time
+Random Forest,0.834,2.08357310295105
+SVC,0.506,7.484866619110107

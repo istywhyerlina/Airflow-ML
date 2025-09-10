@@ -1,15 +1,15 @@
-pacbikes-api:
+churn-api:
   conn_type: http
-  description: Pacbikes data store
+  description: churn data store
   extra: ''
   host: https://api-currency-five.vercel.app/api/currencydata
   login: ''
   password: null
   port: null
   schema: ''
-pacbikes-db:
+churn-db:
   conn_type: postgres
-  description: Pacbikes data source
+  description: churn data source
   extra: ''
   host: sources
   login: postgres

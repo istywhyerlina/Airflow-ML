@@ -3,8 +3,8 @@ from airflow.operators.python import PythonOperator
 from airflow.models import Variable
 from airflow.datasets import Dataset
 
-from pacbikes_staging.tasks.extract import Extract
-from pacbikes_staging.tasks.load import Load
+from churn_warehouse.tasks.extract import Extract
+from churn_warehouse.tasks.load import Load
 
 @task_group()
 def extract(incremental: bool):
@@ -20,7 +20,7 @@ def extract(incremental: bool):
         """
         Task group to handle extraction of data from the database.
         """
-        table_to_extract = eval(Variable.get("PACBIKES_STAGING__table_to_extract_and_load"))
+        table_to_extract = eval(Variable.get("CHURN_STAGING__table_to_extract_and_load"))
         
         for table_name, info in table_to_extract.items():
             schema = info[0]
@@ -33,7 +33,7 @@ def extract(incremental: bool):
                     'table_name': table_name,
                     'incremental': incremental
                 },
-                outlets=[Dataset(f"s3://pacbikes-db/{schema}/{table_name}/*.csv")]
+                outlets=[Dataset(f"s3://churn-db/{schema}/{table_name}/*.csv")]
             )
             
             current_task  # Register the task
@@ -43,7 +43,7 @@ def extract(incremental: bool):
         """
         Task group to handle extraction of data from the API.
         """
-        url = Variable.get("PACBIKES_API_URL")
+        url = Variable.get("CHURN_API_URL")
         
         current_task = PythonOperator(
             task_id="currency_data",
@@ -51,7 +51,7 @@ def extract(incremental: bool):
             op_kwargs={
                 'url': url
             },
-            outlets=[Dataset("s3://pacbikes-api/data.csv")]
+            outlets=[Dataset("s3://churn-api/data.csv")]
         )
         
         current_task  # Register the task
@@ -65,7 +65,7 @@ def extract(incremental: bool):
 @task_group()
 def load(incremental: bool):
     """
-    Task group to handle loading of data into the staging area.
+    Task group to handle loading of data into the warehouse area.
     
     Args:
         incremental (bool): Flag to determine if the loading is incremental or full.
@@ -74,9 +74,9 @@ def load(incremental: bool):
     @task_group()
     def db():
         """
-        Task group to handle loading of data from the database into the staging area.
+        Task group to handle loading of data from the database into the warehouse area.
         """
-        table_to_load = eval(Variable.get("PACBIKES_STAGING__table_to_extract_and_load"))
+        table_to_load = eval(Variable.get("CHURN_STAGING__table_to_extract_and_load"))
         previous_task = None
         
         for table_name, info in table_to_load.items():
@@ -84,7 +84,7 @@ def load(incremental: bool):
             primary_key = info[1]
             
             current_task = PythonOperator(
-                task_id=f"staging.{table_name}",
+                task_id=f"warehouse.{table_name}",
                 python_callable=Load.load,
                 op_kwargs={
                     'sources': 'db',
@@ -93,7 +93,7 @@ def load(incremental: bool):
                     'primary_key': primary_key,
                     'incremental': incremental
                 },
-                outlets=[Dataset(f'postgres://warehouse:5432/postgres.pacbikes_staging.{table_name}')],
+                outlets=[Dataset(f'postgres://warehouse:5432/postgres.churn_warehouse.{table_name}')],
                 trigger_rule='none_failed'
             )
             
@@ -105,19 +105,19 @@ def load(incremental: bool):
     @task_group()
     def api():
         """
-        Task group to handle loading of data from the API into the staging area.
+        Task group to handle loading of data from the API into the warehouse area.
         """
         current_task = PythonOperator(
             task_id="currency_data",
             python_callable=Load.load,
             op_kwargs={
                 'sources': 'api',
-                'schema': 'staging',
+                'schema': 'warehouse',
                 'table_name': 'currency',
                 'primary_key': 'currencycode',
                 'incremental': incremental
             },
-            outlets=[Dataset('postgres://warehouse:5432/postgres.pacbikes_staging.currency')],
+            outlets=[Dataset('postgres://warehouse:5432/postgres.churn_warehouse.currency')],
             trigger_rule='none_failed'
         )
         
@@ -127,4 +127,3 @@ def load(incremental: bool):
         db()
     else:
         db()
-        api()

@@ -18,7 +18,7 @@ default_args = {
     dag_id='data_validation',
     description='Extract data from warehouse, validate it, and load it for multiple tables',
     start_date=datetime(2024, 9, 1, tz="Asia/Jakarta"),
-    schedule="@daily",
+    schedule=None,
     catchup=False,
     default_args=default_args
 )
@@ -32,10 +32,10 @@ def data_validation():
         """
         Task to check if the validation schema is initialized.
         """
-        PACBIKES_VALIDATION_INIT = Variable.get('PACBIKES_VALIDATION_INIT', default_var="False")
-        PACBIKES_VALIDATION_INIT = eval(PACBIKES_VALIDATION_INIT)
+        CHURN_VALIDATION_INIT = Variable.get('CHURN_VALIDATION_INIT', default_var="False")
+        CHURN_VALIDATION_INIT = eval(CHURN_VALIDATION_INIT)
         
-        if PACBIKES_VALIDATION_INIT:
+        if CHURN_VALIDATION_INIT:
             return "validation_init"
         else:
             return "validation"

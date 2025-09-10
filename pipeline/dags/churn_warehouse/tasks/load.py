@@ -34,16 +34,16 @@ class Load:
             
             # Determine S3 key based on incremental flag
             if incremental:
-                key = f"pacbikes-db/{schema}/{table_name}/{extract_info['data_date']}.csv"
+                key = f"churn-db/{schema}/{table_name}/{extract_info['data_date']}.csv"
             else:
-                key = f"pacbikes-db/{schema}/{table_name}/full_data.csv"
+                key = f"churn-db/{schema}/{table_name}/full_data.csv"
             
             # Pull data from S3
-            df = S3.pull(aws_conn_id='s3-conn', bucket_name='pacbikes', key=key)
+            df = S3.pull(aws_conn_id='s3-conn', bucket_name='churn', key=key)
         
         # Handle data extraction from other sources
         else:
-            df = S3.pull(aws_conn_id='s3-conn', bucket_name='pacbikes', key=f"pacbikes-api/data.csv")
+            df = S3.pull(aws_conn_id='s3-conn', bucket_name='churn', key=f"churn-api/data.csv")
         
         # Set primary key as index
         df = df.set_index(primary_key)
@@ -53,7 +53,7 @@ class Load:
         engine = create_engine(postgres_uri)
         
         # Upsert data into PostgreSQL table
-        upsert(con=engine, df=df, table_name=table_name, schema='pacbikes_staging', if_row_exists='update')
+        upsert(con=engine, df=df, table_name=table_name, schema=schema, if_row_exists='update')
         
         # Dispose the engine
         engine.dispose()
